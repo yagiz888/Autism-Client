@@ -22,11 +22,14 @@ jobs:
       - name: Gradle Kurulumu
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Gradle ile Derle
-        run: chmod +x gradlew && ./gradlew build
+      - name: Projeyi Paketle
+        run: |
+          chmod +x gradlew
+          ./gradlew tasks --all | grep -i jar
+          ./gradlew build remapJar --continue || ./gradlew build
 
-      - name: Oluşan Jar Dosyalarını Kontrol Et
-        run: find . -name "*.jar"
+      - name: Oluşan Tüm Jar Dosyalarını Listele
+        run: find . -name "*.jar" -exec ls -lh {} +
 
       - name: Derlenen Jar Dosyasını Yükle
         uses: actions/upload-artifact@v4
@@ -36,5 +39,6 @@ jobs:
           path: |
             **/*.jar
             !gradle/wrapper/*.jar
+            !**/processIncludeJars/*.jar
             !**/*-sources.jar
             !**/*-dev.jar
