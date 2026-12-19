@@ -25,12 +25,16 @@ jobs:
       - name: Gradle ile Derle
         run: chmod +x gradlew && ./gradlew build
 
+      - name: Oluşan Jar Dosyalarını Kontrol Et
+        run: find . -name "*.jar"
+
       - name: Derlenen Jar Dosyasını Yükle
         uses: actions/upload-artifact@v4
         with:
           name: Client-Build
           if-no-files-found: error
           path: |
-            **/build/libs/*.jar
-            !**/build/libs/*-sources.jar
-            !**/build/libs/*-dev.jar
+            **/*.jar
+            !gradle/wrapper/*.jar
+            !**/*-sources.jar
+            !**/*-dev.jar
