@@ -28,8 +28,9 @@ jobs:
       - name: Derlenen Jar Dosyasını Yükle
         uses: actions/upload-artifact@v4
         with:
-          name: Autism-Client-Build
+          name: Client-Build
+          if-no-files-found: error
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-            !build/libs/*-dev.jar
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
+            !**/build/libs/*-dev.jar
